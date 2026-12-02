@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon programme d’épargne</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Épargne">
+<meta name="theme-color" content="#1f6feb">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--tx:#1c2733;--mu:#6b7785;--ac:#1f6feb;--ok:#2e7d4f;--wa:#c2410c;--bd:#dde3ea;--bar:#e6ebf1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#19212b;--tx:#e8edf3;--mu:#97a3b1;--ac:#5b9cff;--ok:#4fbf7f;--wa:#f08a5d;--bd:#2a3542;--bar:#26313d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#19212b;--tx:#e8edf3;--mu:#97a3b1;--ac:#5b9cff;--ok:#4fbf7f;--wa:#f08a5d;--bd:#2a3542;--bar:#26313d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:14px 12px 28px;max-width:720px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+.nx{border-color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>label{flex:1;min-width:110px;font-size:12px;color:var(--mu)}
+input{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px 8px}
+.bar{height:9px;background:var(--bar);border-radius:6px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--ac)}
+.g{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:2px 0}.g b{font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{color:var(--mu);font-weight:600;vertical-align:bottom}td input{width:64px;padding:5px;text-align:right}tr.cur td{background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.ok{color:var(--ok)}.wa{color:var(--wa)}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:9px 12px}
+details summary{cursor:pointer;font-weight:600}
+.gl{padding:9px 0;border-top:1px solid var(--bd)}.gl:first-of-type{border-top:0}
+.pb{height:14px;background:var(--bar);border-radius:8px;overflow:hidden;margin:5px 0 3px}
+.pb i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--card)));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pb.ok i{background:var(--ok)}
+@media(prefers-reduced-motion:reduce){.pb i{transition:none}}
+</style>
+</head>
+<body>
+<h1>Mon programme d’épargne</h1>
+<div class="mu">Décembre 2026 → octobre 2027</div>
+
+<div class="card nx" id="cu"></div>
+<button id="pb" style="width:100%">Voir ma progression</button>
+<div class="card" id="pg" hidden></div>
+<div class="card" id="ac"></div>
+
+<div class="card"><h2>Épargne par mois, produit et banque</h2>
+<div class="tw"><table><thead><tr><th>Mois</th><th>Épargné</th><th>dont PEA</th><th>Jour du<br>virement</th><th>Taux<br>livrets %</th><th>Fait</th><th>Livret A<br>BoursoBank</th><th>LDDS<br>BoursoBank</th><th>PEA<br>Fortuneo</th><th>Intérêts<br>estimés</th><th>Total</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="mu" style="margin-top:6px">Règle du plan : 2 250 € maximum par mois. 2 000 € vont sur le Livret A, puis sur le LDDS une fois le Livret A plein (22 950 €), et 250 € vont sur le PEA dès que le matelas de 12 000 € est atteint (février). Soldes à fin de mois, versement du mois entre parenthèses. Le tableau suppose les 8 000 € de départ placés sur le Livret A.</div>
+<div class="mu" style="margin-top:6px">Intérêts : taux annuel ÷ 24 par quinzaine. Un virement fait du 1er au 15 rapporte dès le 16 ; après le 15, dès le 1er du mois suivant. Dans ce tableau, la colonne « Intérêts estimés » est indicative : elle n’entre ni dans les soldes Livret A et LDDS, ni dans le total, qui ne comptent que tes versements. La banque verse réellement les intérêts le 31 décembre. Modifier le taux d’un mois l’applique aussi aux mois suivants.</div>
+<div class="mu" style="margin-top:6px">PEA : iShares MSCI World Swap PEA (WPEA, IE0002XZSHO1) pour les versements, plus l’iShares S&amp;P 500 Swap PEA existant.</div></div>
+
+<button id="bb" style="width:100%">Mes banques et garanties</button>
+<div class="card" id="bk" hidden></div>
+
+<div class="card" id="sum"></div>
+<div class="card"><h2>Projection après octobre 2027 (sans nouveau versement)</h2>
+<div class="tw"><table><thead><tr><th>Horizon</th><th>Livret A</th><th>LDDS</th><th>PEA</th><th>Total</th></tr></thead><tbody id="pj"></tbody></table></div>
+<div class="mu" style="margin-top:6px">Livrets au taux de septembre 2027, PEA au rendement des réglages. Estimations avant impôts, sans garantie : le rendement du PEA est une hypothèse.</div></div>
+
+<div class="card"><details><summary>Réglages</summary>
+<div class="row" style="margin-top:8px">
+<label>Épargne de départ (€)<input id="s0" type="number" inputmode="decimal" step="100"></label>
+<label>Jour du virement des 8 000 € (décembre)<input id="j0" type="number" inputmode="numeric" step="1" min="1" max="31"></label>
+<label>Rendement PEA (%/an)<input id="sp" type="number" inputmode="decimal" step="0.5"></label>
+<label>ETF S&amp;P 500 existant (€)<input id="se" type="number" inputmode="decimal" step="10"></label>
+</div>
+<div class="row" style="align-items:center;margin-top:10px"><button id="rs">Réinitialiser</button><span class="mu" id="st"></span></div>
+<div style="margin-top:12px"><b style="font-size:13px">Sauvegarde</b><div class="mu">Tes données sont enregistrées sur ce téléphone uniquement. Exporte une sauvegarde de temps en temps (Fichiers, iCloud Drive…).</div>
+<div class="row" style="margin-top:8px"><button id="ex">Exporter une sauvegarde</button><button id="imb">Importer une sauvegarde</button><input id="im" type="file" accept=".json,application/json" hidden></div><div class="mu" id="bs" style="margin-top:4px"></div></div></details></div>
+<p class="mu">Outil indicatif, ce n’est pas un conseil en investissement.</p>
+
+<script>
+var ML=["décembre 2026","janvier 2027","février 2027","mars 2027","avril 2027","mai 2027","juin 2027","juillet 2027","août 2027","septembre 2027"],
+MS=["Déc. 26","Janv. 27","Févr. 27","Mars 27","Avr. 27","Mai 27","Juin 27","Juil. 27","Août 27","Sept. 27"],CA=22950,CD=12000,MAT=12000,CI=0;
+function def(){return{v:3,e:120,t:0,k:{},b:{},s0:8000,j0:5,sr:1.7,sp:5,m:ML.map(function(_,i){return{a:i<2?2000:2250,p:i<2?0:250,d:0,r:1.7,j:i?26:21}})}}
+var S=def(),ref=null,tm=null;
+var $=function(i){return document.getElementById(i)};
+var F=function(n){return Math.round(n).toLocaleString("fr-FR")+"\u00a0€"};
+var N=function(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0};
+function sim(dn){var bA=0,bD=0,aA=0,aD=0,cA=0,cD=0,p=S.e,it=0,ex=0,o=[];
+  for(var i=0;i<ML.length;i++){var r=S.m[i],t=(+r.r||0)/2400,q=Math.min(r.p,r.a),li=r.a-q,dA=0,dD=0,dp=[],on=!dn||r.d;
+    if(i===0&&(!dn||S.t))dp.push([S.s0,S.j0,0]);
+    if(on){dp.push([li,r.j,1]);p+=q}
+    var put=function(x){var a=Math.min(x[0],Math.max(0,CA-cA));bA+=a;cA+=a;var d=Math.min(x[0]-a,Math.max(0,CD-cD));bD+=d;cD+=d;ex+=x[0]-a-d;if(x[2]){dA+=a;dD+=d}};
+    var i0=aA+aD;aA+=bA*t;aD+=bD*t;
+    dp.forEach(function(x){if(x[1]<=15)put(x)});
+    aA+=bA*t;aD+=bD*t;
+    dp.forEach(function(x){if(x[1]>15)put(x)});
+    var im=aA+aD-i0;it+=im;
+    if(i===0){bA+=aA;bD+=aD;aA=0;aD=0}
+    o.push({cA:cA,cD:cD,la:bA+aA,ld:bD+aD,p:p,dA:dA,dD:dD,dP:on?q:0,im:im,it:it,ex:ex})}
+  return o}
+function cell(v,i){return F(v)+(Math.round(i)?' <span class="mu">(+'+F(i)+')</span>':"")}
+var T=[["t","Virer l’épargne de départ de la BIL vers le Livret A BoursoBank"],["k1","Lancer EasyMove dans le mois suivant l’ouverture du compte Bourso (prime de 80 €)"],["k2","Transférer le Livret A BNP vers BoursoBank, puis clôturer BNP"],["k3","Ouvrir le LDDS chez BoursoBank (utile dès juillet 2027)"],["k4","Déclarer les comptes à l’étranger (BIL, Revolut, Trade Republic), formulaire 3916"]];
+function chk(k,l,on){return'<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" data-k="'+k+'" style="width:20px;height:20px;flex:none"'+(on?" checked":"")+'><span>'+l+'</span></label>'}
+function build(){
+  $("tb").innerHTML=ML.map(function(_,i){return'<tr id="r'+i+'"><td>'+MS[i]+'</td><td><input data-i="'+i+'" data-k="a" type="number" inputmode="decimal" step="50"></td><td><input data-i="'+i+'" data-k="p" type="number" inputmode="decimal" step="50"></td><td><input data-i="'+i+'" data-k="j" type="number" inputmode="numeric" step="1" min="1" max="31" style="width:48px"></td><td><input data-i="'+i+'" data-k="r" type="number" inputmode="decimal" step="0.05" min="0" style="width:58px"></td><td><input data-i="'+i+'" data-k="d" type="checkbox" style="width:20px;height:20px"></td><td id="a'+i+'"></td><td id="d'+i+'"></td><td id="e'+i+'"></td><td id="n'+i+'"></td><td id="t'+i+'"></td></tr>'}).join("");
+  document.querySelectorAll("#tb input").forEach(function(e){e.addEventListener("input",function(){var i=+e.dataset.i,k=e.dataset.k,r=S.m[i];
+    if(e.type==="checkbox")r.d=e.checked?1:0;
+    else if(k==="r"){var v=parseFloat(String(e.value).replace(",","."));v=isFinite(v)&&v>=0?v:0;for(var x=i;x<S.m.length;x++){S.m[x].r=v;if(x>i)document.querySelector("#r"+x+" input[data-k=r]").value=v}}
+    else if(k==="j"){if(e.value==="")return;r.j=Math.min(31,Math.max(1,Math.round(N(e.value))||1))}
+    else r[k]=N(e.value);calc();save()})});
+  [["s0","s0"],["j0","j0"],["sp","sp"],["se","e"]].forEach(function(x){$(x[0]).addEventListener("input",function(){S[x[1]]=N($(x[0]).value);calc();save()})});
+  $("ac").addEventListener("change",function(e){var t=e.target,k=t.dataset.k;if(!k)return;var v=t.checked?1:0;
+    if(k==="t")S.t=v;else if(k==="m")S.m[CI].d=v;else S.k[k]=v;calc();save()})
+}
+function fill(){
+  $("s0").value=S.s0;$("j0").value=S.j0;$("sp").value=S.sp;$("se").value=S.e;
+  S.m.forEach(function(r,i){var q=document.querySelectorAll("#r"+i+" input");q[0].value=r.a;q[1].value=r.p;q[2].value=r.j;q[3].value=r.r;q[4].checked=!!r.d})
+}
+function calc(){
+  var d=new Date(),cm=(d.getFullYear()-2026)*12+d.getMonth()-11,ci=Math.max(0,Math.min(9,cm));CI=ci;
+  var A=sim(false),D=sim(true);
+  S.m.forEach(function(r,i){var u=A[i];
+    $("a"+i).innerHTML=cell(u.cA,u.dA);$("d"+i).innerHTML=u.cD>=0.5?cell(u.cD,u.dD):"-";$("e"+i).innerHTML=cell(u.p,u.dP);$("n"+i).innerHTML='<span class="mu">'+F(u.it)+(Math.round(u.im)?" (+"+F(u.im)+")":"")+'</span>';$("t"+i).innerHTML="<b>"+F(u.cA+u.cD+u.p)+"</b>";
+    $("r"+i).className=i===ci?"cur":"";document.querySelector("#r"+i+" input[data-k=d]").checked=!!r.d});
+  var n=D[ci],off=S.t?0:S.s0,la=n.la,ld=n.ld,nd=S.m.filter(function(r){return r.d}).length;
+  $("cu").innerHTML='<h2>Ma situation actuelle · '+(cm<0?"programme à venir (déc. 2026)":cm>9?"programme terminé":ML[ci])+'</h2>'+
+    '<div class="g"><span>Compte épargne BIL</span><b>'+F(off)+'</b></div><div class="g"><span>Livret A · BoursoBank</span><b>'+F(la)+'</b></div><div class="g"><span>LDDS · BoursoBank</span><b>'+F(ld)+'</b></div>'+
+    '<div class="g"><span>PEA · Fortuneo</span><b>'+F(n.p)+'</b></div><div class="mu" style="text-align:right">dont iShares S&amp;P 500 Swap PEA existant '+F(S.e)+'</div>'+
+    '<div class="g" style="margin-top:6px;font-size:15px"><span><b>Total</b></span><b>'+F(off+la+ld+n.p)+'</b></div><div class="mu">'+nd+'/'+ML.length+' mois effectués · dont '+F(n.it)+' d’intérêts estimés</div>';
+  var r=S.m[ci],p=A[ci].dP,tA=A[ci].dA,tD=A[ci].dD;
+  var h='<h2>Mes actions pour '+ML[ci]+'</h2><div class="mu">Virements, à faire le '+r.j+' (taux livrets retenu : '+String(r.r).replace(".",",")+' %)</div>';
+  if(tA>0)h+='<div class="g"><span>BIL → Livret A (BoursoBank)</span><b>'+F(tA)+'</b></div>';
+  if(tD>0)h+='<div class="g"><span>BIL → LDDS (BoursoBank)</span><b>'+F(tD)+'</b></div>';
+  if(p>0)h+='<div class="g"><span>BIL → PEA (Fortuneo)</span><b>'+F(p)+'</b></div><div class="mu">Ordre PEA : iShares MSCI World Swap PEA UCITS ETF (WPEA), ISIN IE0002XZSHO1. Un seul ordre à cours limité.</div>';
+  h+=chk("m","Virements du mois effectués",r.d)+'<div class="mu" style="margin-top:8px">Tâches ponctuelles</div>'+T.map(function(x){return chk(x[0],x[1],x[0]==="t"?S.t:S.k[x[0]])}).join("");
+  $("ac").innerHTML=h;
+  var u=A[9],R=(+S.m[9].r||0)/100;
+  function bar(l,v,c){return'<div class="g"><span>'+l+'</span><b>'+F(v)+' / '+F(c)+'</b></div><div class="bar"><i style="width:'+Math.min(100,v/c*100)+'%"></i></div>'}
+  var mat=u.la+u.ld>=MAT;
+  $("sum").innerHTML='<h2>Situation prévisionnelle · octobre 2027</h2>'+bar("Livret A · BoursoBank",u.la,CA)+bar("LDDS · BoursoBank",u.ld,CD)+
+    '<div class="g"><span>PEA · Fortuneo (iShares MSCI World Swap PEA + S&amp;P 500 existant)</span><b>'+F(u.p)+'</b></div><div class="g" style="margin-top:6px"><span>Total</span><b>'+F(u.la+u.ld+u.p)+'</b></div><div class="mu" style="text-align:right">dont '+F(u.it)+' d’intérêts estimés sur les livrets</div>'+
+    '<div class="g"><span>Matelas de sécurité (12 000 €)</span><b class="'+(mat?"ok":"wa")+'">'+(mat?"atteint ✓":"manque "+F(MAT-u.la-u.ld))+'</b></div>'+
+    (u.ex>0?'<div class="wa" style="margin-top:6px;font-size:13px">Attention : '+F(u.ex)+' dépassent les plafonds Livret A + LDDS. Réoriente-les (PEA, assurance-vie…).</div>':"");
+  var rows=[["Octobre 2027",0]];for(var y=1;y<=3;y++)rows.push(["+ "+y+(y>1?" ans":" an"),y]);
+  $("pj").innerHTML=rows.map(function(q){var k=Math.pow(1+R,q[1]),a=u.la*k,l=u.ld*k,pp=u.p*Math.pow(1+S.sp/100,q[1]);
+    return"<tr><td>"+q[0]+"</td><td>"+F(a)+"</td><td>"+F(l)+"</td><td>"+F(pp)+"</td><td><b>"+F(a+l+pp)+"</b></td></tr>"}).join("");
+  if($("tt"))$("tt").checked=!!S.t;BK();PG()
+}
+var GO=[["Matelas de sécurité",12000,function(u,o){return o+u.la+u.ld}],["Livret A au plafond",CA,function(u){return u.la}],["LDDS",3000,function(u){return u.ld}],["PEA",2000,function(u){return u.p}],["Épargne totale",30000,function(u,o){return o+u.la+u.ld+u.p}]];
+function PG(){
+  var e=$("pg");if(e.hidden)return;
+  var n=sim(true)[CI],A=sim(false),off=S.t?0:S.s0,ok=0;
+  var h=GO.map(function(g){var v=g[2](n,off),pc=Math.min(100,v/g[1]*100),dn=v>=g[1]-0.5,w=-1;if(dn)ok++;
+    for(var i=0;i<A.length;i++)if(g[2](A[i],0)>=g[1]-0.5){w=i;break}
+    return'<div class="gl"><div class="g"><b>'+g[0]+'</b><b class="'+(dn?"ok":"")+'">'+(dn?"atteint ✓":Math.floor(pc)+" %")+'</b></div><div class="pb'+(dn?" ok":"")+'"><i data-w="'+pc+'"></i></div><div class="g mu"><span>'+F(v)+' / '+F(g[1])+'</span><span>'+(dn?"":w<0?"non prévu avant oct. 2027":"prévu en "+ML[w])+'</span></div></div>'}).join("");
+  e.innerHTML='<h2>Ma progression · '+ML[CI]+'</h2><div class="mu" style="margin-bottom:4px">'+ok+'/'+GO.length+' objectifs atteints. Calculé d’après les mois cochés « Fait », avec les intérêts estimés.</div>'+h;
+  setTimeout(function(){e.querySelectorAll(".pb i").forEach(function(b){b.style.width=b.dataset.w+"%"})},30)
+}
+$("pb").addEventListener("click",function(){var e=$("pg");e.hidden=!e.hidden;$("pb").textContent=e.hidden?"Voir ma progression":"Masquer ma progression";PG()});
+var BKS=[{k:"bso",n:"BoursoBank (France)",cap:100000,g:[["Livret A et LDDS","garantie de l’État jusqu’à 100 000 € par client et par établissement, versée par le FGDR. Elle s’ajoute au plafond des dépôts sans le consommer."],["Compte courant et autres dépôts","FGDR, 100 000 € par client et par établissement."]]},{k:"for",n:"Fortuneo (PEA, France)",cap:70000,g:[["Titres (ETF)","garantie des titres du FGDR, 70 000 € par client et par établissement, uniquement si Fortuneo ne peut plus restituer les titres. Tes parts restent ta propriété."],["Espèces du PEA","comptées dans la garantie des dépôts du FGDR (100 000 €)."],["Non couvert","les pertes de marché."]]},{k:"bil",n:"BIL (Luxembourg)",cap:100000,g:[["Dépôts","FGDL luxembourgeois, 100 000 € par déposant et par banque, remboursement sous 7 jours ouvrables. Ce n’est pas le FGDR français."],["Titres","SIIL, 20 000 € par personne et par établissement."]]}];
+function bkBuild(){
+  $("bk").innerHTML="<h2>Mes banques et garanties</h2><label class='mu' style='display:flex;gap:8px;align-items:center'><input id='tt' type='checkbox' style='width:20px;height:20px'> Mon épargne de départ a été transférée de la BIL vers BoursoBank</label>"+BKS.map(function(b){return'<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="g"><b>'+b.n+'</b><b id="v_'+b.k+'"></b></div><div class="mu" id="s_'+b.k+'"></div><div class="mu" id="d_'+b.k+'"></div><div class="bar"><i id="r_'+b.k+'" style="width:0"></i></div><label class="mu">Solde réel (€), vide = selon le plan<input id="i_'+b.k+'" type="number" inputmode="decimal"></label>'+b.g.map(function(x){return'<div style="font-size:13px;margin-top:5px"><b>'+x[0]+' :</b> '+x[1]+'</div>'}).join("")+'</div>'}).join("")+'<div class="mu">Une garantie ne couvre jamais les baisses de marché. Plafonds vérifiés auprès du FGDR, de l’AMF et de la CSSF.</div>';
+  $("tt").checked=!!S.t;$("tt").addEventListener("change",function(){S.t=$("tt").checked?1:0;calc();save()});
+  BKS.forEach(function(b){var e=$("i_"+b.k);e.value=S.b[b.k]==null?"":S.b[b.k];e.addEventListener("input",function(){S.b[b.k]=e.value===""?null:N(e.value);BK();save()})})
+}
+function BK(){
+  if(!$("v_bso"))return;
+  var n=sim(true)[CI],pl={bso:n.la+n.ld,"for":n.p,bil:S.t?0:S.s0};
+  BKS.forEach(function(b){var man=S.b[b.k]!=null,v=man?S.b[b.k]:pl[b.k];
+    $("v_"+b.k).textContent=F(v);$("d_"+b.k).textContent=b.k==="for"?"iShares S&P 500 Swap PEA (IE000DQLYVB9, existant) : "+F(S.e)+" · iShares MSCI World Swap PEA (WPEA, IE0002XZSHO1) : "+F(n.p-S.e):"";
+    $("s_"+b.k).textContent=(man?"Solde saisi":"Selon le plan et tes mois cochés « Fait »")+" · plafond de garantie "+F(b.cap)+" : "+(v<=b.cap?"intégralement couvert":"dépasse de "+F(v-b.cap));
+    $("r_"+b.k).style.width=Math.min(100,v/b.cap*100)+"%"})
+}
+$("bb").addEventListener("click",function(){var e=$("bk");if(!$("v_bso"))bkBuild();e.hidden=!e.hidden;BK()});
+function save(){
+  var j=JSON.stringify(S),ok=true;try{localStorage.setItem("plan-epargne",j)}catch(e){ok=false}
+  $("st").textContent=ok?"Enregistré sur ce téléphone ✓":"Enregistrement impossible : exporte une sauvegarde";
+}
+function load(o){try{if(o&&o.m&&o.m.length===ML.length){if(!o.v||o.v<2){o.m.forEach(function(r,i){if(!r.d&&r.a===2500&&r.p===(i<2?0:200)){r.a=i<2?2000:2250;r.p=i<2?0:250}});o.v=2}if(o.v<3){o.m.forEach(function(r,i){if(r.r==null)r.r=o.sr||1.7;if(r.j==null)r.j=i?26:21});o.j0=o.j0||5;o.v=3}S=o;S.b=S.b||{};S.k=S.k||{};S.e=S.e==null?120:S.e;S.t=S.t||0;S.s0=N(S.s0);fill();calc()}}catch(e){}}
+$("rs").addEventListener("click",function(){if(confirm("Tout remettre aux valeurs par défaut ?")){S=def();fill();calc();save()}});
+build();fill();calc();
+try{var l=JSON.parse(localStorage.getItem("plan-epargne"));if(l)load(l)}catch(e){}
+$("ex").addEventListener("click",function(){
+  var d=new Date(),n="sauvegarde-epargne-"+d.toISOString().slice(0,10)+".json",b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+  try{var f=new File([b],n,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).then(function(){$("bs").textContent="Sauvegarde exportée ✓"},function(){});return}}catch(e){}
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();$("bs").textContent="Sauvegarde exportée ✓"});
+$("imb").addEventListener("click",function(){$("im").click()});
+$("im").addEventListener("change",function(){var f=$("im").files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.m||o.m.length!==ML.length)throw 0;load(o);save();$("bs").textContent="Sauvegarde importée ✓"}catch(e){$("bs").textContent="Fichier non reconnu : choisis un fichier de sauvegarde exporté par l’application."}$("im").value=""};r.readAsText(f)});
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
